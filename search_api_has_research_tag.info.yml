@@ -1,10 +1,8 @@
----
-core: 8.x
-core_version_requirement: '^8 || ^9 || ^10'
+name: 'Search API Has Research Tag'
+type: module
+description: 'Keeps news without the Research topic out of a Search API index.'
+package: Search
+version: v3.0.0
+core_version_requirement: ^11.5
 dependencies:
   - search_api:search_api
-description: 'Only allow news nodes in index with a Research tag.'
-name: 'Search API Has Research Tag'
-package: search_api
-type: module
-version: v1.4.2
