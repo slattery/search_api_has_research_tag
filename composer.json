@@ -1,6 +1,11 @@
 {
   "name": "slattery/search_api_has_research_tag",
-  "description": "Requires presence of a Research tag to add nodes from News bundle to search index.",
+  "description": "Keeps news without the Research topic out of a Search API index.",
   "type": "drupal-custom-module",
-  "license": "GPL-2.0-or-later"
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "php": ">=8.3",
+    "drupal/core": "^11.5",
+    "drupal/search_api": "^1.39"
+  }
 }
