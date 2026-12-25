@@ -2,6 +2,7 @@
 
 namespace Drupal\search_api_has_research_tag\Plugin\search_api\processor;
 
+use Drupal\Core\Entity\ContentEntityInterface;
 use Drupal\search_api\Plugin\PluginFormTrait;
 use Drupal\search_api\Processor\ProcessorPluginBase;
 use Symfony\Component\DependencyInjection\ContainerInterface;
@@ -40,6 +41,9 @@ class SearchApiHasResearchTag extends ProcessorPluginBase {
     /** @var \Drupal\search_api\Item\ItemInterface $item */
     foreach ($items as $item_id => $item) {
       $object = $item->getOriginalObject()->getValue();
+      if (!$object instanceof ContentEntityInterface) {
+        continue;
+      }
       $bundle = $object->bundle();
 
       // skip unless we have a news item with the topics taxref field

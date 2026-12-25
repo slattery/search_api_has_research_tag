@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace Drupal\Tests\search_api_has_research_tag\Kernel;
 
 use Drupal\Core\Field\FieldStorageDefinitionInterface;
+use Drupal\Core\TypedData\ComplexDataInterface;
+use Drupal\Core\TypedData\DataDefinition;
+use Drupal\Core\TypedData\MapDataDefinition;
 use Drupal\node\Entity\Node;
 use Drupal\node\Entity\NodeType;
 use Drupal\taxonomy\Entity\Term;
@@ -129,6 +132,22 @@ class ProcessorTest extends ProcessorTestBase {
   public function testNewsWithoutField(): void {
     $this->createNode('yse_detail_news', 'news');
     $this->assertSame(['news'], $this->getIndexedTitles());
+  }
+
+  /**
+   * Tests that items that are not entities are kept.
+   */
+  public function testNonEntityItem(): void {
+    $definition = MapDataDefinition::create()
+      ->setPropertyDefinition('title', DataDefinition::create('string'));
+    $data = $this->container->get('typed_data_manager')->create($definition, ['title' => 'Remote item']);
+    $this->assertInstanceOf(ComplexDataInterface::class, $data);
+    $items = [
+      'remote/1' => $this->container->get('search_api.fields_helper')
+        ->createItemFromObject($this->index, $data, 'remote/1'),
+    ];
+    $this->processor->alterIndexedItems($items);
+    $this->assertSame(['remote/1'], array_keys($items));
   }
 
   /**
