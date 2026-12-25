@@ -1,0 +1,25 @@
+---
+label: 'Indexing only research news'
+top_level: true
+related:
+  - taxonomy.overview
+---
+{% set overview = render_var(help_route_link('Search API'|t, 'search_api.overview')) %}
+<h2>{% trans %}Goal{% endtrans %}</h2>
+<p>{% trans %}Keep news out of a search index unless it has the topic <em>Research</em>.{% endtrans %}</p>
+<h2>{% trans %}Steps{% endtrans %}</h2>
+<ol>
+  <li>{% trans %}In the <em>Manage</em> administrative menu, navigate to <em>Configuration</em> &gt; <em>Search and metadata</em> &gt; {{ overview }}. You need the permission <em>Administer Search API</em>.{% endtrans %}</li>
+  <li>{% trans %}Click the name of the index, then the <em>Processors</em> tab.{% endtrans %}</li>
+  <li>{% trans %}Under <em>Enabled</em>, check <em>Search API Has Research Tag - Custom Processor</em>, and click <em>Save</em>. It has no settings.{% endtrans %}</li>
+  <li>{% trans %}Go to the <em>View</em> tab and click <em>Queue all items for reindexing</em>. Content that is already in the index is not checked until you do this.{% endtrans %}</li>
+  <li>{% trans %}Click <em>Index now</em>, or wait for cron to index the content.{% endtrans %}</li>
+</ol>
+<h2>{% trans %}What is indexed{% endtrans %}</h2>
+<ul>
+  <li>{% trans %}Content of the type <code>yse_detail_news</code> is indexed only if its field <code>field_yse_topics_taxref</code> has a term named exactly <em>Research</em>. It can have other topics too.{% endtrans %}</li>
+  <li>{% trans %}If the content type does not have that field, all news is indexed.{% endtrans %}</li>
+  <li>{% trans %}Other content is not affected.{% endtrans %}</li>
+  <li>{% trans %}When someone changes the topics of a news item, the index is updated the next time content is indexed.{% endtrans %}</li>
+  <li>{% trans %}If you rename a term to or from <em>Research</em>, queue all items for reindexing again.{% endtrans %}</li>
+</ul>
